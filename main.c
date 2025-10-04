@@ -6,6 +6,7 @@
 
 //defines
 #define NAME_LENGHT 30
+#define MAX_SUBJECTS 10
 
 
 //Add author function
@@ -52,6 +53,31 @@ void userName(char *name, int lenght) {
     }
 }
 
+
+/*Ask user for amount of subjects to calculate, let's assume that we will not calculate more than
+ 10 subjects, that's why we defined "MAX_SUBJECTS 10"
+ */
+int subjectNum(void) {
+    int num;
+
+    do {
+        printf("How many subjects do you want to calculate grades for? (1-10) ");
+        if (scanf("%d", &num) != 1) {
+            printf("Invalid input. Please enter a number!\n");
+
+            while (getchar() != '\n')
+            num = 0;
+        }
+
+        else if (num < 1 || num > MAX_SUBJECTS) {
+            printf("Number must be between 1 and 10!\n");
+        }
+
+    } while (num < 1 || num > MAX_SUBJECTS);
+
+    return num;
+}
+
 //Our main program where everything happens
 int main() {
     char studentName[NAME_LENGHT];
@@ -62,6 +88,9 @@ int main() {
     printf("Welcome to the Student Grade Calculator!\n");
 
     userName(studentName, NAME_LENGHT);
+
+    //Let's assign function to variable for probably later usage
+    int subjects = subjectNum();
 
     return 0;
 }
