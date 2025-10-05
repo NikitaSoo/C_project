@@ -131,6 +131,20 @@ void Subjects_Scores(int count, char subjectNames[][SUBJECT_LENGHT], int scores[
     }
 }
 
+//Let's make function that will calculate the average score (this is quite easy to make)
+float Average_Score(int scores[], int count) {
+
+    float total = 0;
+
+    for (int i = 0; i < count; i++) {
+        total += scores[i];
+    }
+
+    float average = total / count;
+
+    return average;
+}
+
 //Our main program where everything happens
 int main() {
     char studentName[NAME_LENGHT];
@@ -147,6 +161,8 @@ int main() {
     int subjects = subjectNum();
 
     Subjects_Scores(subjects, subjectNames, scores);
+
+    float average = Average_Score(scores, subjects);
 
     return 0;
 }
