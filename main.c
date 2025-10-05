@@ -7,6 +7,7 @@
 //defines
 #define NAME_LENGHT 30
 #define MAX_SUBJECTS 10
+#define SUBJECT_LENGHT 50
 
 
 //Add author function
@@ -71,6 +72,10 @@ int subjectNum(void) {
 
         else if (num < 1 || num > MAX_SUBJECTS) {
             printf("Number must be between 1 and 10!\n");
+            while (getchar() != '\n');
+        }
+        else {
+            while (getchar() != '\n'); //little fix
         }
 
     } while (num < 1 || num > MAX_SUBJECTS);
@@ -78,9 +83,59 @@ int subjectNum(void) {
     return num;
 }
 
+//Function to ask user for the names of the subjects and scores
+void Subjects_Scores(int count, char subjectNames[][SUBJECT_LENGHT], int scores[]) {
+    int i = 0;
+
+    //count will be the value we get from subjectNum function
+    while (i < count) {
+        printf("Enter subject %d name: ", i + 1);
+        fgets(subjectNames[i], SUBJECT_LENGHT, stdin);
+
+        /*Here we get the lenght of the subject name and in the end remove
+          trailing newline we get from fgets
+        */
+        size_t len = strlen(subjectNames[i]);
+        if (len > 0 && subjectNames[i][len - 1] == '\n') {
+            subjectNames[i][len - 1] = '\0';
+        }
+
+        /*Now we need to make sure that user will not enter only space or leave it empty
+          We use here basically same logic like in the "userName" function
+        */
+        int j;
+        for (j = 0; subjectNames[i][j] != '\0'; j++) {
+            if (subjectNames[i][j] != ' ') {
+                break;
+            }
+        }
+
+        /*We use here "continue" so that we will not go to score input
+         *and try to enter subject again
+        */
+        if (subjectNames[i][j] == '\0') {
+            printf("This is invalid input. Name of the subject can not be empty!\n");
+            continue;
+        }
+
+        //Score
+        printf("Enter your score for %s (0-100): ", subjectNames[i]);
+
+        while (scanf("%d", &scores[i]) != 1 || scores[i] < 0 || scores[i] > 100) {
+            printf("Invalid input! Score should be between 0-100: ");
+            while (getchar() != '\n');
+        }
+        while (getchar() != '\n');
+
+        i++;
+    }
+}
+
 //Our main program where everything happens
 int main() {
     char studentName[NAME_LENGHT];
+    char subjectNames[MAX_SUBJECTS][SUBJECT_LENGHT];
+    int scores[MAX_SUBJECTS];
 
     /*Just a cool way to print my author name it the project with
      ASCII art :) */
@@ -89,8 +144,9 @@ int main() {
 
     userName(studentName, NAME_LENGHT);
 
-    //Let's assign function to variable for probably later usage
     int subjects = subjectNum();
+
+    Subjects_Scores(subjects, subjectNames, scores);
 
     return 0;
 }
