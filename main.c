@@ -111,7 +111,7 @@ void Subjects_Scores(int count, char subjectNames[][SUBJECT_LENGHT], int scores[
         }
 
         /*We use here "continue" so that we will not go to score input
-         *and try to enter subject again
+         and try to enter subject again
         */
         if (subjectNames[i][j] == '\0') {
             printf("This is invalid input. Name of the subject can not be empty!\n");
@@ -145,6 +145,51 @@ float Average_Score(int scores[], int count) {
     return average;
 }
 
+/*Make function that will convert scores to grades, we use basic if else here to keep it easy :)
+ (We will use this function inside Average_Grade function)
+*/
+int Convert(int score) {
+    int grade = 0;
+
+    if (score >= 90) {
+        grade = 5;
+    }
+    else if (score >= 80) {
+        grade = 4;
+    }
+    else if (score >= 70) {
+        grade = 3;
+    }
+    else if (score >= 60) {
+        grade = 2;
+    }
+    else if (score >= 50) {
+        grade = 1;
+    }
+    else {
+        grade = 0;
+    }
+
+    return grade;
+}
+
+
+/*We will use now this function to convert average scores to grades that
+ we actually will need for this project. Using same logic as the Average_score function
+*/
+float Average_Grade(int scores[], int count) {
+    float total = 0;
+
+    for (int i = 0; i < count; i++) {
+        int grade = Convert(scores[i]);
+        total += grade;
+    }
+
+    float average = total / count;
+
+    return average;
+}
+
 //Our main program where everything happens
 int main() {
     char studentName[NAME_LENGHT];
@@ -162,7 +207,8 @@ int main() {
 
     Subjects_Scores(subjects, subjectNames, scores);
 
-    float average = Average_Score(scores, subjects);
+    float average_grade = Average_Grade(scores, subjects);
+    printf("Average Grade: %.2f\n", average_grade);
 
     return 0;
 }
