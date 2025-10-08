@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 
+
 //defines
 #define NAME_LENGHT 30
 #define MAX_SUBJECTS 10
@@ -26,6 +27,7 @@ void author(void) {
     printf("                _/ |                           \n");
     printf("               |__/                            \n");
 }
+
 
 //Ask name from user and remove trailing newline
 //https://www.geeksforgeeks.org/dsa/removing-trailing-newline-character-from-fgets-input/
@@ -83,6 +85,7 @@ int subjectNum(void) {
     return num;
 }
 
+
 //Function to ask user for the names of the subjects and scores
 void Subjects_Scores(int count, char subjectNames[][SUBJECT_LENGHT], int scores[]) {
     int i = 0;
@@ -131,6 +134,7 @@ void Subjects_Scores(int count, char subjectNames[][SUBJECT_LENGHT], int scores[
     }
 }
 
+
 //Let's make function that will calculate the average score (this is quite easy to make)
 float Average_Score(int scores[], int count) {
 
@@ -144,6 +148,7 @@ float Average_Score(int scores[], int count) {
 
     return average;
 }
+
 
 /*Make function that will convert scores to grades, we use basic if else here to keep it easy :)
  (We will use this function inside Average_Grade function)
@@ -190,6 +195,43 @@ float Average_Grade(int scores[], int count) {
     return average;
 }
 
+
+/*I thought that if we want the results table to be clean we can make function that makes lines
+ instead of counting them manually, and we will use it in function "Results" :)
+*/
+void print_lines(int length) {
+    for (int i = 0; i < length; i++) {
+        printf("-");
+    }
+    printf("\n");
+}
+
+
+//And now we just make function that will print our everything in table
+void Results(char *studentName, int subjects, char subjectNames[][SUBJECT_LENGHT], int scores[]) {
+    int lines = 75;
+
+    //Here we have student name
+    print_lines(lines);
+    printf("Student: %s\n", studentName);
+    print_lines(lines);
+    printf("%-50s %10s %10s\n", "Subject", "Score", "Grade");
+    print_lines(lines);
+
+    //Scores for each subject
+    for (int i = 0; i < subjects; i++) {
+        int grade = Convert(scores[i]);
+        printf("%-50s %9d%% %9d\n", subjectNames[i], scores[i], grade);
+    }
+
+    //Average grade
+    print_lines(lines);
+    float average_grade = Average_Grade(scores, subjects);
+    printf("Average Grade: %.2f\n", average_grade);
+    print_lines(lines);
+}
+
+
 //Our main program where everything happens
 int main() {
     char studentName[NAME_LENGHT];
@@ -201,14 +243,15 @@ int main() {
     author();
     printf("Welcome to the Student Grade Calculator!\n");
 
+    //Ask user for username
     userName(studentName, NAME_LENGHT);
 
+    //Ask user for amount of subjects to calculate and ask user for the names of the subjects and scores
     int subjects = subjectNum();
-
     Subjects_Scores(subjects, subjectNames, scores);
 
-    float average_grade = Average_Grade(scores, subjects);
-    printf("Average Grade: %.2f\n", average_grade);
+    //Results
+    Results(studentName, subjects, subjectNames, scores);
 
     return 0;
 }
