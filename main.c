@@ -207,6 +207,17 @@ void print_lines(int length) {
 }
 
 
+/*If we want to make function print_lines to work we need to modify the printf to fprintf
+ and add the file pointer also
+*/
+void print_lines_file(FILE *file, int lenght) {
+    for (int i = 0; i < lenght; i++) {
+        fprintf(file, "-");
+    }
+    fprintf(file, "\n");
+}
+
+
 //And now we just make function that will print our everything in table
 void Results(char *studentName, int subjects, char subjectNames[][SUBJECT_LENGHT], int scores[]) {
     int lines = 75;
@@ -232,6 +243,42 @@ void Results(char *studentName, int subjects, char subjectNames[][SUBJECT_LENGHT
 }
 
 
+/*Now comes the final part, we will print everything also in file, we will use basically same
+ fucntion as "Results", but now we make every printf to fprintf and add path parameter to
+ function so we can choose next time what file we want to open. I make this for the purpose
+ that teacher can check that code will work :)
+*/
+void Results_file(char *path, char *studentName, int subjects, char subjectNames[][SUBJECT_LENGHT], int scores[]) {
+    //At the start we open file, and then in the end we will close it
+    FILE *file = fopen(path, "w");
+    if (file == NULL) {
+        printf("Failed to open the file %s\n", path);
+        return;
+    }
+
+    int lines = 75;
+
+    print_lines_file(file, lines);
+    fprintf(file, "Student: %s\n", studentName);
+    print_lines_file(file, lines);
+    fprintf(file, "%-50s %10s %10s\n", "Subject", "Score", "Grade");
+    print_lines_file(file, lines);
+
+    for (int i = 0; i < subjects; i++) {
+        int grade = Convert(scores[i]);
+        fprintf(file, "%-50s %9d%% %9d\n", subjectNames[i], scores[i], grade);
+    }
+
+    print_lines_file(file, lines);
+    float average_grade = Average_Grade(scores, subjects);
+    fprintf(file, "Average Grade: %.2f\n", average_grade);
+    print_lines_file(file, lines);
+
+    //Close the file
+    fclose(file);
+}
+
+
 //Our main program where everything happens
 int main() {
     char studentName[NAME_LENGHT];
@@ -250,8 +297,14 @@ int main() {
     int subjects = subjectNum();
     Subjects_Scores(subjects, subjectNames, scores);
 
-    //Results
+    //Results, and also results to the file (we can change path to what we want)
     Results(studentName, subjects, subjectNames, scores);
-
+    Results_file("C:\\Users\\nikit\\CLionProjects\\C_project\\test.txt", studentName, subjects, subjectNames, scores);
     return 0;
 }
+
+
+/*So this is my project "Studen calculator", hopefully the logic isn't that hard. For every
+ functionality made own function so it would be easier to read the whole code. Tried to keep
+ code clean and spaces between functions. Used #define instead of global variables
+*/
